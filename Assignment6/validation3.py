@@ -53,7 +53,10 @@ class TestPlateElement(unittest.TestCase):
 
     def test_F2(self):
         # your job to implement this test
-        raise NotImplementedError
+        for element, F1, F2, F3 in self.tests:
+            myF2 = element.getF2()
+            self.assertAlmostEqual(myF2[0], F2[0])
+            self.assertAlmostEqual(myF2[1], F2[1])
 
     def test_F3(self):
         # your job to implement this test
