@@ -22,18 +22,34 @@ class TestPlateElement(unittest.TestCase):
 
     def setUp(self):
         # define sample values
-        f = open('examples.csv','r')
+        f = open('Assignment6/examples.csv','r')
 
         # you need to read and organize the test cases
         self.tests = []
         for line in f:
-            pass   # ... THIS IS YOUR JOB
+            vals = [float(x) for x in line.split(',')]
+            X1 = np.array(vals[0:2])
+            X2 = np.array(vals[2:4])
+            X3 = np.array(vals[4:6])
+            params = {"E":vals[6], "nu":vals[7]}
+            U1 = np.array(vals[8:10])
+            U2 = np.array(vals[10:12])
+            U3 = np.array(vals[12:14])
+            F1 = np.array(vals[14:16])
+            F2 = np.array(vals[16:18])
+            F3 = np.array(vals[18:20])
+            element = PlateElement(X1, X2, X3, params)
+            element.setDisp(U1, U2, U3)
+            self.tests.append([element, F1, F2, F3])
 
         f.close()
 
     def test_F1(self):
         # your job to implement this test
-        raise NotImplementedError
+        for element, F1, F2, F3 in self.tests:
+            myF1 = element.getF1()
+            self.assertAlmostEqual(myF1[0], F1[0])
+            self.assertAlmostEqual(myF1[1], F1[1])
 
     def test_F2(self):
         # your job to implement this test
